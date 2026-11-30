@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuardAgent — Vault Dashboard (HSK Chain Testnet)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 24px; background: #0b0f14; color: #e6edf3; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #8b949e; font-size: 13px; margin-bottom: 20px; word-break: break-all; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 14px 16px; }
+  .label { color: #8b949e; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .value { font-size: 24px; font-weight: 600; margin-top: 4px; }
+  .ok { color: #3fb950; } .bad { color: #f85149; } .warn { color: #d29922; }
+  .foot { color: #8b949e; font-size: 12px; margin-top: 18px; }
+  button { background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GuardAgent Vault</h1>
+  <div class="sub">HSK Chain Testnet (chain 133) · Vault <span id="vaultAddr"></span> · read-only, live from RPC</div>
+  <div class="grid">
+    <div class="card"><div class="label">Equity (quote units)</div><div class="value" id="equity">…</div></div>
+    <div class="card"><div class="label">Circuit breaker</div><div class="value" id="breaker">…</div></div>
+    <div class="card"><div class="label">Kill switch</div><div class="value" id="killed">…</div></div>
+    <div class="card"><div class="label">Day-start equity</div><div class="value" id="dayStart">…</div></div>
+    <div class="card"><div class="label">Peak equity</div><div class="value" id="peak">…</div></div>
+    <div class="card"><div class="label">Drawdown from peak</div><div class="value" id="dd">…</div></div>
+    <div class="card"><div class="label">Max position (per entry)</div><div class="value" id="cap">…</div></div>
+    <div class="card"><div class="label">Daily / peak DD limits</div><div class="value" id="limits">…</div></div>
+  </div>
+  <div class="foot"><button onclick="refresh()">Refresh</button> <span id="ts"></span></div>
+</div>
+<script>
+const RPC = "https://testnet.hsk.xyz";
+const VAULT = "0x1caBcbc5f34685953D18F08233E0D1F4DE010034";
+const SEL = {
+  equity: "0x56de2999", breaker: "0x8cfe95aa", killed: "0x1f3a0e41",
+  dayStart: "0x90933397", peak: "0x778f6d30", cap: "0xffd179f8",
+  dailyLimit: "0xa1e44a11", peakLimit: "0x89827535"
+};
+document.getElementById("vaultAddr").textContent = VAULT;
+async function call(sel) {
+  const r = await fetch(RPC, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: VAULT, data: sel }, "latest"] }) });
+  const j = await r.json();
+  return BigInt(j.result);
+}
+const fmt = (wei) => (Number(wei) / 1e18).toLocaleString(undefined, { maximumFractionDigits: 2 });
+async function refresh() {
+  try {
+    const [eq, br, kl, ds, pk, cap, dl, pl] = await Promise.all([
+      call(SEL.equity), call(SEL.breaker), call(SEL.killed), call(SEL.dayStart),
+      call(SEL.peak), call(SEL.cap), call(SEL.dailyLimit), call(SEL.peakLimit)]);
+    document.getElementById("equity").textContent = fmt(eq);
+    const b = document.getElementById("breaker");
+    b.textContent = br === 1n ? "TRIPPED" : "ARMED";
+    b.className = "value " + (br === 1n ? "bad" : "ok");
+    const k = document.getElementById("killed");
+    k.textContent = kl === 1n ? "KILLED" : "LIVE";
+    k.className = "value " + (kl === 1n ? "bad" : "ok");
+    document.getElementById("dayStart").textContent = fmt(ds);
+    document.getElementById("peak").textContent = fmt(pk);
+    const dd = pk > 0n ? Number((pk - eq) * 10000n / pk) / 100 : 0;
+    document.getElementById("dd").textContent = dd.toFixed(2) + "%";
+    document.getElementById("cap").textContent = (Number(cap) / 100) + "% of equity";
+    document.getElementById("limits").textContent = (Number(dl) / 100) + "% / " + (Number(pl) / 100) + "%";
+    document.getElementById("ts").textContent = "updated " + new Date().toLocaleTimeString();
+  } catch (e) {
+    document.getElementById("ts").textContent = "RPC error: " + e.message;
+  }
+}
+refresh();
+</script>
+</body>
+</html>

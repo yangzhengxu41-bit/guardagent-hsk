@@ -1,0 +1,7 @@
+keys/
+contracts/broadcast/
+contracts/cache/
+contracts/out/
+video/slides/
+video/concat.txt
+__pycache__/
