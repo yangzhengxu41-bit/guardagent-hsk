@@ -21,7 +21,7 @@ contract Deploy is Script {
 
         // Demo: deployer acts as both owner and agent hot wallet.
         // Production separates the two roles (owner = cold wallet).
-        AgentVault vault = new AgentVault(deployer, oracle);
+        AgentVault vault = new AgentVault(deployer, oracle, address(usdt)); // quoteToken = mUSDT (C-01 fix)
         vault.setRouterAllowed(address(router), true);
         vault.setTokenAllowed(address(usdt), true);
         vault.setTokenAllowed(address(weth), true);
