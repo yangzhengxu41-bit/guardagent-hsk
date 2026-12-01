@@ -56,11 +56,8 @@ mainnet deployment.
 - GitHub: https://github.com/yangzhengxu41-bit/guardagent-hsk
   (pushed 2026-11-30, 90 files, README read back verified; repo created
   by Yang on phone, push completed same day — ahead of the 12-01 plan)
-- Demo video: [TO FILL — video/guardagent-demo.mp4 local file, 2:55;
-  connector cannot push video files, so not yet in the repo. Recommended:
-  upload unlisted to the existing YouTube channel “杨正旭” (same route as
-  Reactive Omni https://youtu.be/L6ylCW9uASA) and fill the URL here;
-  alternative is a GitHub Release asset. Decide before the 12-02 submit.]
+- Demo video: https://youtu.be/aFvVaKbAWac (YouTube unlisted on channel
+  “杨正旭”, 2:55 captioned demo, uploaded 2026-12-01, link verified)
 - Dashboard: dashboard/index.html in repo (reads HSK testnet RPC live)
 
 ## Tech stack
@@ -73,8 +70,8 @@ available for online Demo Day pitch.
 
 ## Submission checklist (12-02)
 - [x] GitHub repo pushed (2026-11-30), README read back verified
-- [ ] Video link works (upload pending, see Links above)
+- [x] Video link works (YouTube unlisted https://youtu.be/aFvVaKbAWac, verified 2026-12-01)
 - [ ] BUIDL created on DoraHacks under this event, Track 1 selected
-- [ ] Demo video URL filled
+- [x] Demo video URL filled
 - [ ] Final text shown to Yang before clicking submit
 - [ ] Screenshot/confirmation of submission saved
