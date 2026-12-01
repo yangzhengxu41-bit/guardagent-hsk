@@ -53,9 +53,14 @@ production price feed, separated cold-owner / hot-agent wallets, and
 mainnet deployment.
 
 ## Links
-- GitHub: [TO FILL after push — repo prepared locally, commit 617c0f2]
-- Demo video: [TO FILL — video/guardagent-demo.mp4 in repo, 2:55;
-  upload to YouTube or link the repo file]
+- GitHub: https://github.com/yangzhengxu41-bit/guardagent-hsk
+  (pushed 2026-11-30, 90 files, README read back verified; repo created
+  by Yang on phone, push completed same day — ahead of the 12-01 plan)
+- Demo video: [TO FILL — video/guardagent-demo.mp4 local file, 2:55;
+  connector cannot push video files, so not yet in the repo. Recommended:
+  upload unlisted to the existing YouTube channel “杨正旭” (same route as
+  Reactive Omni https://youtu.be/L6ylCW9uASA) and fill the URL here;
+  alternative is a GitHub Release asset. Decide before the 12-02 submit.]
 - Dashboard: dashboard/index.html in repo (reads HSK testnet RPC live)
 
 ## Tech stack
@@ -67,7 +72,8 @@ Solo builder (Yang) + AI pair-programming. Online participation;
 available for online Demo Day pitch.
 
 ## Submission checklist (12-02)
-- [ ] GitHub repo pushed, README renders, video link works
+- [x] GitHub repo pushed (2026-11-30), README read back verified
+- [ ] Video link works (upload pending, see Links above)
 - [ ] BUIDL created on DoraHacks under this event, Track 1 selected
 - [ ] Demo video URL filled
 - [ ] Final text shown to Yang before clicking submit
